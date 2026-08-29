@@ -1,0 +1,101 @@
+﻿version: '3.8'
+
+services:
+  tvm-dev:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.tvm
+    image: tvm-portfolio:latest
+    container_name: tvm-portfolio-dev
+    
+    # GPU support (requires nvidia-docker)
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    
+    # Environment variables
+    environment:
+      - TVM_HOME=/opt/tvm-source
+      - PYTHONPATH=/opt/tvm-source/python
+      - CUDA_VISIBLE_DEVICES=0
+    
+    # Mount volumes
+    volumes:
+      - .:/workspace/tvm-portfolio-project
+      - tvm-cache:/root/.tvm
+      - tuning-cache:/workspace/tvm-portfolio-project/src/autotuning/tuning_records
+    
+    # Working directory
+    working_dir: /workspace/tvm-portfolio-project
+    
+    # Keep container running
+    stdin_open: true
+    tty: true
+    
+    # Ports for RPC
+    ports:
+      - "9090:9090"  # RPC tracker port
+      - "9190:9190"  # RPC server port
+    
+    command: /bin/bash
+
+  # RPC Tracker for distributed tuning
+  rpc-tracker:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.tvm
+    image: tvm-portfolio:latest
+    container_name: tvm-rpc-tracker
+    
+    ports:
+      - "9190:9190"
+    
+    command: >
+      bash -c "
+        python -m tvm.exec.rpc_tracker --host 0.0.0.0 --port 9190
+      "
+    
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  # RPC Server for distributed tuning
+  rpc-server:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.tvm
+    image: tvm-portfolio:latest
+    container_name: tvm-rpc-server
+    
+    environment:
+      - TVM_TRACKER_HOST=rpc-tracker
+      - TVM_TRACKER_PORT=9190
+    
+    command: >
+      bash -c "
+        sleep 5 &&
+        python -m tvm.exec.rpc_server \
+          --tracker=rpc-tracker:9190 \
+          --key=gpu-server \
+          --port=9090
+      "
+    
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+volumes:
+  tvm-cache:
+  tuning-cache:

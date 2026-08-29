@@ -1,0 +1,102 @@
+﻿# TVM Portfolio Project - Git Ignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+venv/
+ENV/
+env/
+.venv
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# TVM specific
+*.tvm
+*.so
+*.dylib
+*.dll
+relay_ir_before.txt
+relay_ir_after.txt
+.tvm_meta.json
+
+# Tuning records (keep examples, ignore large logs)
+*.log
+tuning_logs/
+large_tuning_records/
+*.json.bak
+
+# Benchmark results
+benchmark_results/*.csv
+benchmark_results/*.json
+!benchmark_results/.gitkeep
+
+# Models (large files)
+models/**/*.pth
+models/**/*.pt
+models/**/*.onnx
+models/**/*.tflite
+models/**/*.plan
+models/tvm_compiled/*.so
+models/tvm_compiled/*.tar
+
+# Generated code
+src/codegen/generated/
+generated_code/
+*.generated.c
+*.generated.cpp
+
+# Data
+data/
+datasets/
+*.h5
+*.hdf5
+*.npy
+*.npz
+
+# Docker
+.dockerignore
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Testing
+.coverage
+htmlcov/
+.pytest_cache/
+.tox/
+
+# Documentation build
+docs/_build/
+docs/api/
+
+# Temporary files
+*.tmp
+*.bak
+*.cache

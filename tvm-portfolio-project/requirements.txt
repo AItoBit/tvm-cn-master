@@ -1,0 +1,53 @@
+﻿# Core TVM Dependencies (requires TVM built from source)
+# See: https://tvm.apache.org/docs/install/from_source.html
+# Install TVM before running this project
+
+# Deep Learning Frameworks
+torch>=2.0.0
+torchvision>=0.15.0
+onnx>=1.14.0
+onnxruntime>=1.15.0
+onnxruntime-gpu>=1.15.0; sys_platform != "darwin"
+
+# Numerical Computing
+numpy>=1.24.0
+scipy>=1.10.0
+
+# Machine Learning (for custom cost models)
+xgboost>=1.7.0
+scikit-learn>=1.3.0
+
+# Data Processing
+pandas>=2.0.0
+
+# Visualization
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.15.0
+
+# Progress bars and logging
+tqdm>=4.65.0
+colorlog>=6.7.0
+
+# Testing
+pytest>=7.4.0
+pytest-cov>=4.1.0
+
+# Code quality
+black>=23.0.0
+pylint>=2.17.0
+mypy>=1.5.0
+
+# Documentation
+sphinx>=7.0.0
+sphinx-rtd-theme>=1.3.0
+
+# Jupyter (for interactive exploration)
+jupyter>=1.0.0
+ipython>=8.14.0
+
+# Optional: TensorRT for GPU benchmarking
+# tensorrt>=8.6.0; sys_platform == "linux"
+
+# Optional: Intel oneAPI for CPU benchmarking
+# intel-extension-for-pytorch>=2.0.0; sys_platform == "linux"
